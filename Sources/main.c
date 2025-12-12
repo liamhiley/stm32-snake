@@ -16,8 +16,10 @@
  ******************************************************************************
  */
 
-#define GPIOAEN	(1U<<0);
-#define PA5	(1U<<5);
+#define GPIOAEN	(1U<<0)
+#define GPIOCEN	(1U<<2)
+#define PA5	(1U<<5)
+#define PC13	(1U<<13)
 
 #include "stm32f4xx.h"
 #include <stdint.h>
@@ -30,15 +32,30 @@ int main(void)
 {
     //Enable clock access to GPIOA
     RCC->AHB1ENR |= GPIOAEN;
+    //Enable clock access to GPIOC
+    RCC->AHB1ENR |= GPIOCEN;
 
     //Set PA5 to output
     GPIOA->MODER |= (1U<<10);
     GPIOA->MODER &=~ (1U<<11);
 
+    //Set PC13 to input
+    GPIOC->MODER &=~ (1U<<26);
+    GPIOC->MODER &=~ (1U<<27);
+
 
     /* Loop forever */
     while(1)
     {
-	GPIOA->BSRRL |= PA5;
+	if (GPIOC->IDR & (1U<<13) )
+	{
+	    GPIOA->BSRRL |= PA5;
+	    GPIOA->BSRRH &=~ PA5; 
+	}
+	else
+	{
+	    GPIOA->BSRRL &=~ PA5;
+	    GPIOA->BSRRH |= PA5; 
+	}
     }
 }
