@@ -1,0 +1,6 @@
+.cache/clangd/index
+.settings
+Debug
+build
+.cproject
+.project
