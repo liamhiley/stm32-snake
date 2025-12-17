@@ -16,6 +16,7 @@
  ******************************************************************************
  */
 
+#include <stdio.h>
 #define GPIOAEN	(1U<<0)
 #define GPIOCEN	(1U<<2)
 #define PA5	(1U<<5)
@@ -27,12 +28,19 @@
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
+char in;
+
 int main(void)
 {
+    uart_rx_init();
     uart_tx_init();
     /* Loop forever */
     while(1)
     {
-	printf("Hello from STM32F4......\n\r");
+	in = uart_read();
+	if (in) {
+	    uart_write(in);
+	    in = 0;
+	}
     }
 }
