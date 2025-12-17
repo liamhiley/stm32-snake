@@ -6,7 +6,7 @@
 #define CR1_TE		(1U<<3)
 #define CR1_UE		(1U<<13)
 #define SR_TXE		(1U<<7)
-#define SR_RXE		(1U<<6)
+#define SR_RXNE		(1U<<5)
 
 #ifndef SYS_FREQ
 #define SYS_FREQ	16000000 // STM32 uses HSI as sys clk by default
@@ -40,7 +40,7 @@ void uart_write(int ch)
 
 char uart_read(void)
 {
-    if(!( USART2->SR & SR_RXE )) 
+    if(!( USART2->SR & SR_RXNE )) 
 	return 0;
     return USART2->DR;
 }
