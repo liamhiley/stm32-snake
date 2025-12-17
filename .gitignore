@@ -1,4 +1,4 @@
-.cache/clangd/index
+.cache/*
 .settings
 Debug
 build
