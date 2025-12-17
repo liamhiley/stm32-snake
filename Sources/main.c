@@ -28,7 +28,16 @@
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
-char in;
+
+void mimic()
+{
+    char in;
+    in = uart_read();
+    uart_write(in);
+    if (in == '\r') {
+	uart_write('\n');
+    }
+}
 
 int main(void)
 {
@@ -37,10 +46,7 @@ int main(void)
     /* Loop forever */
     while(1)
     {
-	in = uart_read();
-	if (in) {
-	    uart_write(in);
-	    in = 0;
-	}
+	mimic();
     }
 }
+
