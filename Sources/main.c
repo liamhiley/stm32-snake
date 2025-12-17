@@ -21,8 +21,7 @@
 #define PA5	(1U<<5)
 #define PC13	(1U<<13)
 
-#include "stm32f4xx.h"
-#include <stdint.h>
+#include "uart_stm32f4xx.h"
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
@@ -30,32 +29,10 @@
 
 int main(void)
 {
-    //Enable clock access to GPIOA
-    RCC->AHB1ENR |= GPIOAEN;
-    //Enable clock access to GPIOC
-    RCC->AHB1ENR |= GPIOCEN;
-
-    //Set PA5 to output
-    GPIOA->MODER |= (1U<<10);
-    GPIOA->MODER &=~ (1U<<11);
-
-    //Set PC13 to input
-    GPIOC->MODER &=~ (1U<<26);
-    GPIOC->MODER &=~ (1U<<27);
-
-
+    uart_tx_init();
     /* Loop forever */
     while(1)
     {
-	if (GPIOC->IDR & (1U<<13) )
-	{
-	    GPIOA->BSRRL |= PA5;
-	    GPIOA->BSRRH &=~ PA5; 
-	}
-	else
-	{
-	    GPIOA->BSRRL &=~ PA5;
-	    GPIOA->BSRRH |= PA5; 
-	}
+	printf("Hello from STM32F4......\n\r");
     }
 }

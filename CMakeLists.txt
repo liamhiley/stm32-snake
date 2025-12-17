@@ -51,6 +51,7 @@ set (PROJECT_SOURCES
 	# LIST SOURCE FILES HERE
 	Startup/startup_stm32f411retx.s
 	Sources/main.c
+	Sources/stm32/uart_stm32f4xx.c
 	Sources/syscalls.c
 	Sources/sysmem.c
 
