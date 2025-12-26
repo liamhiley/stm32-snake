@@ -36,7 +36,7 @@ set (MFLOAT_ABI_MIX                   "-mfloat-abi=softfp")
 #######################################################################
 
 ###################### VARIABLES ######################################
-set (PROJECT_NAME             "uart-snake")
+set (PROJECT_NAME             "stm32-snake")
 set (PROJECT_TYPE             "exe")
 set (LINKER_SCRIPT            "../STM32F411RETX_FLASH.ld")
 set (MCPU                     "-mcpu=Cortex-M4")
@@ -52,6 +52,7 @@ set (PROJECT_SOURCES
 	Startup/startup_stm32f411retx.s
 	Sources/main.c
 	Sources/stm32/uart_stm32f4xx.c
+	Sources/stm32/adc_stm32f4xx.c
 	Sources/syscalls.c
 	Sources/sysmem.c
 
