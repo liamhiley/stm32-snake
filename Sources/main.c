@@ -16,37 +16,17 @@
  ******************************************************************************
  */
 
+#include <stdint.h>
 #include <stdio.h>
-#define GPIOAEN	(1U<<0)
-#define GPIOCEN	(1U<<2)
-#define PA5	(1U<<5)
-#define PC13	(1U<<13)
 
 #include "uart_stm32f4xx.h"
+#include "adc_stm32f4xx.h"
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
-
-void mimic()
-{
-    char in;
-    in = uart_read();
-    uart_write(in);
-    if (in == '\r') {
-	uart_write('\n');
-    }
-}
-
 int main(void)
 {
-    uart_rx_init();
-    uart_tx_init();
-    /* Loop forever */
-    while(1)
-    {
-	mimic();
-    }
 }
 
