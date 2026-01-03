@@ -53,6 +53,8 @@ set (PROJECT_SOURCES
 	Sources/main.c
 	Sources/stm32/uart_stm32f4xx.c
 	Sources/stm32/adc_stm32f4xx.c
+	Sources/stm32/gptim_stm32f4xx.c
+	Sources/stm32/systick_stm32f4xx.c
 	Sources/syscalls.c
 	Sources/sysmem.c
 
