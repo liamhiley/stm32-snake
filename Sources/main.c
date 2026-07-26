@@ -25,6 +25,7 @@
 
 #define GPIOAEN (1U << 0)
 #define LED (1U << 5)
+#define AFR5_TIM (1U << 20)
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
 #warning                                                                       \
@@ -35,17 +36,13 @@ int main(void) {
   // Enable clock access to GPIOA
   RCC->AHB1ENR |= GPIOAEN;
 
-  // Set PA5 as output pin
-  GPIOA->MODER |= (1U << 10);
-  GPIOA->MODER &= ~(1U << 11);
+  // Set PA5 as AF pin
+  GPIOA->MODER &= ~(1U << 10);
+  GPIOA->MODER |= (1U << 11);
+  // Set PA5 AF mode to TIM2_CH1
+  GPIOA->AFR[0] |= AFR5_TIM;
 
-  tim2_init(5);
+  tim2_oc(5);
   while (1) {
-    // Wait for Update Interrupt Flag
-    while (!(TIM2->SR & SR_UIF)) {
-    }
-    // Clear UIF
-    TIM2->SR &= ~SR_UIF;
-    GPIOA->ODR ^= LED;
   }
 }
